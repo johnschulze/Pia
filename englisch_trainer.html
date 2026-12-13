@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Englisch-Trainer: tenses and conditionals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1d2433;font-family:system-ui,sans-serif;line-height:1.45}
+main{max-width:620px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;color:#1e3a5f;margin:.2rem 0 .8rem}
+button,input{font:inherit}
+button{cursor:pointer;border:2px solid #1e3a5f;border-radius:8px;background:#fff;color:#1e3a5f;padding:.55rem .9rem}
+.main{background:#1e3a5f;color:#fff}
+.menu button{display:block;width:100%;text-align:left;margin-bottom:.6rem;padding:.8rem 1rem}
+.menu small{display:block;color:#566}
+.opt{display:block;width:100%;margin-bottom:.45rem;text-align:left}
+.chip{margin:0 .3rem .4rem 0;background:#1e3a5f;color:#fff}
+.zone{min-height:58px;border:2px dashed #9ab;border-radius:8px;padding:8px 8px 2px;margin-bottom:.8rem;background:#eef4fb}
+input{width:100%;padding:.6rem;border:2px solid #9ab;border-radius:8px;margin-bottom:.6rem}
+.right{background:#e3f4e3!important;border-color:#2e7d32!important;color:#1b5e20!important}
+.wrong{background:#fde8e8!important;border-color:#c62828!important;color:#8e1b1b!important}
+#fb{margin:.8rem 0;padding:.7rem;border-radius:8px;border:2px solid;display:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.bar{height:8px;background:#e3e8ef;border-radius:4px;margin-bottom:1rem}.bar i{display:block;height:100%;background:#1e3a5f;border-radius:4px}
+.q{font-size:1.2rem;margin:.3rem 0 1rem}
+.hint{color:#566;font-size:.9rem;margin:0 0 .6rem}
+.w{border-bottom:2px dotted #6a8fbf;cursor:pointer}
+#tr{display:none;margin:0 0 .6rem;padding:.5rem .7rem;border-radius:8px;background:#fff6d6}
+.q{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Z=["simple present","simple past","conditional 1","conditional 2"];
+const R={
+"simple present":"Gewohnheiten und Tatsachen: Infinitiv, bei he, she, it mit s.",
+"simple past":"Abgeschlossen in der Vergangenheit: Verb + ed oder eigene Form.",
+"conditional 1":"Realistische Bedingung: if + simple present, will + Infinitiv.",
+"conditional 2":"Nur gedacht: if + simple past, would + Infinitiv."};
+const L1=[["She plays tennis every Monday.",0],["I usually walk to school.",0],["Water boils at 100 degrees.",0],["Does he work on Sundays?",0],
+["We visited Grandma last week.",1],["Tom saw that movie two days ago.",1],["They didn't come to party.",1],["Did you sleep well last night?",1],
+["If it rains, we will stay at home.",2],["If you help me, I will finish early.",2],["She will be happy if you call her.",2],
+["If I had a dog, I would walk it every day.",3],["If he lived in London, he would speak English all day.",3],["I would travel if I had more time.",3]].map(x=>({t:"mc",q:x[0],o:Z,a:Z[x[1]],e:R[Z[x[1]]]}));
+const g=(q,a,z)=>({t:"gap",q,a,e:R[z]});
+const L2=[g("She ___ (go) to school by bus every day.",["goes"],Z[0]),g("I ___ (not like) spinach.",["don't like","do not like"],Z[0]),
+g("___ he ___ (play) soccer? (Schreib beide Wörter.)",["does play","does ... play","does, play"],Z[0]),g("My brother ___ (watch) TV every evening.",["watches"],Z[0]),
+g("We ___ (play) cards yesterday.",["played"],Z[1]),g("He ___ (go) to Berlin last year.",["went"],Z[1]),
+g("I ___ (not see) her on Friday.",["didn't see","did not see"],Z[1]),g("They ___ (be) tired after game.",["were"],Z[1]),
+g("She ___ (try) sushi two weeks ago.",["tried"],Z[1]),g("If it ___ (be) sunny, we will go swimming.",["is"],Z[2]),
+g("If you ask him, he ___ (help) you.",["will help","'ll help"],Z[2]),g("I will call you if I ___ (have) time.",["have"],Z[2]),
+g("If I ___ (have) a horse, I would ride every day.",["had"],Z[3]),g("If she won money, she ___ (buy) new bike.",["would buy","'d buy"],Z[3]),
+g("If we lived by sea, we ___ (swim) every morning.",["would swim","'d swim"],Z[3])];
+const b=(q,a,z)=>({t:"build",q,a,e:R[z]});
+const L3=[b("Sie steht immer früh auf.","She always gets up early.",Z[0]),b("Er mag keine Katzen.","He doesn't like cats.",Z[0]),
+b("Wohnst du in Berlin?","Do you live in Berlin?",Z[0]),b("Ich habe gestern Tom getroffen.","I met Tom yesterday.",Z[1]),
+b("Wir sind nicht ins Kino gegangen.","We didn't go to the movies.",Z[1]),b("Wohin bist du gegangen?","Where did you go?",Z[1]),
+b("Wenn ich Zeit habe, werde ich dir helfen.","If I have time, I will help you.",Z[2]),
+b("Wenn du dich beeilst, wirst du den Bus erreichen.","If you hurry, you will catch the bus.",Z[2]),
+b("Wenn ich reich wäre, würde ich viel reisen.","If I were rich, I would travel a lot.",Z[3]),
+b("Wenn er mehr lernen würde, hätte er bessere Noten.","If he studied more, he would get better grades.",Z[3])];
+const LV=[["1. Zeitform erkennen","Welche Zeit oder welcher if-Satz ist das?",L1],["2. Lücken füllen","Setze die richtige Verbform ein.",L2],["3. Sätze bauen","Tippe die Wörter in der richtigen Reihenfolge an.",L3]];
+const W={"me":"mir, mich","the":"der, die, das","a":"ein, eine","after":"nach","all":"ganz, alle","always":"immer","ask":"fragen","at":"bei, an, zu","back":"zurück","be":"sein","better":"besser","bike":"Fahrrad","boils":"kochen, sieden","bus":"Bus","buy":"kaufen","by":"mit, bei, an","call":"anrufen","cards":"Karten","catch":"erwischen, (Bus) bekommen","cats":"Katzen","come":"kommen","day":"Tag","days":"Tage","degrees":"Grad","did":"Hilfsverb für Fragen und Verneinungen","didn't":"Verneinung (did not)","do":"tun; auch Hilfsverb für Fragen","does":"Hilfsverb für Fragen (he, she, it)","doesn't":"Verneinung (does not)","dog":"Hund","early":"früh","evening":"Abend","every":"jeder, jede, jedes","finish":"fertig werden, beenden","friday":"Freitag","game":"Spiel","get":"bekommen","gets":"(mit up) aufstehen","go":"gehen, fahren","grades":"Noten","grandma":"Oma","had":"haben","happy":"glücklich","have":"haben","he":"er","help":"helfen","her":"sie, ihr","home":"Zuhause (at home: zu Hause)","horse":"Pferd","hurry":"sich beeilen","i":"ich","if":"wenn, falls","in":"in","is":"ist","it":"es","last":"letzte, letzter","like":"mögen","lived":"leben, wohnen","live":"leben, wohnen","lot":"(a lot: viel)","met":"treffen","monday":"Montag","mondays":"Montage (on Mondays: montags)","money":"Geld","more":"mehr","morning":"Morgen","movie":"Film","movies":"Kino (go to the movies: ins Kino gehen)","my":"mein, meine","brother":"Bruder","new":"neu","night":"Nacht, Abend","not":"nicht","on":"am, an, auf","party":"Party, Feier","plays":"spielen","play":"spielen","rains":"regnen","rich":"reich","ride":"reiten; (Rad) fahren","saw":"sehen","school":"Schule","sea":"Meer","see":"sehen","she":"sie","sleep":"schlafen","soccer":"Fußball","speak":"sprechen","spinach":"Spinat","stay":"bleiben","studied":"lernen","sunny":"sonnig","sushi":"Sushi","swim":"schwimmen","swimming":"schwimmen","tennis":"Tennis","that":"das, jene","they":"sie (Mehrzahl)","time":"Zeit","tired":"müde","to":"zu, nach","travel":"reisen","try":"probieren","two":"zwei","ago":"vor (two weeks ago: vor zwei Wochen)","up":"hoch (get up: aufstehen)","usually":"normalerweise","visited":"besuchen","walk":"zu Fuß gehen; (Hund) ausführen","watch":"ansehen, (TV) fernsehen","water":"Wasser","we":"wir","week":"Woche","weeks":"Wochen","well":"gut","where":"wo, wohin","will":"werden (Zukunft)","won":"gewinnen","work":"arbeiten","would":"würde","year":"Jahr","yesterday":"gestern","you":"du, dir, dich","an":"ein, eine","english":"Englisch","london":"London","berlin":"Berlin","sundays":"Sonntage (on Sundays: sonntags)","last":"letzte, letzter","were":"wäre, waren","get":"bekommen","him":"ihn, ihm","tv":"Fernseher","tom":"Tom (Name)"};
+const key=w=>w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,"");
+const app=document.getElementById("app");
+let S;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘´`]/g,"'").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/n't\b/g," not").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/[.?!]+$/,"").replace(/\s+/g," ").trim();
+function words(text,box){
+ const p=el("p",undefined,"q");
+ text.split(/(\s+)/).forEach(part=>{
+  const k=key(part);
+  if(!W[k]){p.append(part);return}
+  const x=el("span",part,"w");x.onclick=()=>{box.textContent=part.replace(/[.,?!()]/g,"")+" = "+W[k];box.style.display="block"};p.append(x);
+ });
+ return p;
+}
+function menu(){
+ app.replaceChildren(el("h1","Englisch-Trainer: tenses and conditionals"));
+ const m=el("div",undefined,"menu");
+ LV.forEach((l,i)=>{const x=el("button",l[0]);x.append(el("small",l[1]));x.onclick=()=>start(l[2],i);m.append(x)});
+ app.append(m);
+}
+function start(list,i){S={lv:i,q:mix(list),n:0,ok:0,miss:[]};show()}
+function show(){
+ if(S.n>=S.q.length)return end();
+ const it=S.q[S.n];
+ const top=el("div",undefined,"top"),back=el("button","Menü");back.onclick=menu;
+ top.append(back,el("span",`${S.n+1} von ${S.q.length} · richtig: ${S.ok}`));
+ const bar=el("div",undefined,"bar"),fill=el("i");fill.style.width=(100*S.n/S.q.length)+"%";bar.append(fill);
+ const fb=el("div");fb.id="fb";
+ const tr=el("div");tr.id="tr";
+ app.replaceChildren(top,bar,el("p",LV[S.lv][1],"hint"));
+ if(it.t==="build"){
+  app.append(el("p",it.q,"q"));
+  const help=el("button","Wörter nachschlagen"),list=words([...new Set(it.a.replace(/[.,?]/g,"").split(" "))].sort((a,b)=>a.localeCompare(b)).join("  ·  "),tr);
+  list.style.display="none";help.onclick=()=>{list.style.display=list.style.display?"":"none"};
+  app.append(help,list,tr);
+ }else{
+  app.append(words(it.q,tr),tr,el("p","Wort unbekannt? Tippe es an.","hint"));
+ }
+ let done=false;
+ const finish=(ok,solution)=>{
+  if(done)return;done=true;
+  if(ok)S.ok++;else S.miss.push(it);
+  fb.style.display="block";fb.className=ok?"right":"wrong";
+  fb.append(el("b",ok?"Richtig!":"Noch nicht. Richtig ist: "+solution),el("div",it.e));
+  const nx=el("button","Weiter","main");nx.onclick=()=>{S.n++;show()};app.append(nx);nx.focus();
+ };
+ if(it.t==="mc"){
+  it.o.forEach(o=>{const x=el("button",o,"opt");x.onclick=()=>{if(done)return;x.classList.add(o===it.a?"right":"wrong");finish(o===it.a,it.a)};app.append(x)});
+ }else if(it.t==="gap"){
+  const f=el("form"),inp=el("input");inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("autocorrect","off");inp.placeholder="deine Antwort";
+  f.append(inp,el("button","Prüfen"));
+  f.onsubmit=ev=>{ev.preventDefault();if(!inp.value.trim()||done)return;const ok=it.a.some(a=>norm(a)===norm(inp.value));inp.className=ok?"right":"wrong";inp.readOnly=true;finish(ok,it.a[0])};
+  app.append(f);setTimeout(()=>inp.focus(),0);
+ }else{
+  const zone=el("div",undefined,"zone"),pool=el("div"),check=el("button","Prüfen","main");
+  const words=it.a.split(" ");let order=mix(words);
+  if(order.join(" ")===it.a)order.reverse();
+  order.forEach(w=>{const c=el("button",w,"chip");c.onclick=()=>{if(!done)(c.parentNode===pool?zone:pool).append(c)};pool.append(c)});
+  check.onclick=()=>{if(done||pool.children.length)return;const ans=[...zone.children].map(c=>c.textContent).join(" ");const ok=ans===it.a;zone.classList.add(ok?"right":"wrong");check.remove();finish(ok,it.a)};
+  app.append(zone,pool,check);
+ }
+ app.append(fb);
+}
+function end(){
+ app.replaceChildren(el("h1","Geschafft!"),el("p",`${S.ok} von ${S.q.length} richtig.`,"q"));
+ const miss=S.miss,lv=S.lv;
+ if(miss.length){const x=el("button",`Fehler noch einmal üben (${miss.length})`,"main opt");x.onclick=()=>start(miss,lv);app.append(x)}
+ const a=el("button","Neue Runde","opt");a.onclick=()=>start(LV[lv][2],lv);
+ const m=el("button","Menü","opt");m.onclick=menu;app.append(a,m);
+}
+menu();
+</script>
+</body>
+</html>
