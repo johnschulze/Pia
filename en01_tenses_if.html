@@ -43,7 +43,7 @@ const L1=[["She plays tennis every Monday.",0],["I usually walk to school.",0],[
 ["We visited Grandma last week.",1],["Tom saw that movie two days ago.",1],["They didn't come to party.",1],["Did you sleep well last night?",1],
 ["If it rains, we will stay at home.",2],["If you help me, I will finish early.",2],["She will be happy if you call her.",2],
 ["If I had a dog, I would walk it every day.",3],["If he lived in London, he would speak English all day.",3],["I would travel if I had more time.",3]].map(x=>({t:"mc",q:x[0],o:Z,a:Z[x[1]],e:R[Z[x[1]]]}));
-const g=(q,a,z)=>({t:"gap",q,a,e:R[z]});
+const g=(q,a,z)=>({t:"gap",q:q.replace(/\(([^)]+)\)/,(m,v)=>"("+v+" – "+z+")"),a,e:R[z]});
 const L2=[g("She ___ (go) to school by bus every day.",["goes"],Z[0]),g("I ___ (not like) spinach.",["don't like","do not like"],Z[0]),
 g("___ he ___ (play) soccer? (Schreib beide Wörter.)",["does play","does ... play","does, play"],Z[0]),g("My brother ___ (watch) TV every evening.",["watches"],Z[0]),
 g("We ___ (play) cards yesterday.",["played"],Z[1]),g("He ___ (go) to Berlin last year.",["went"],Z[1]),
@@ -99,7 +99,7 @@ function show(){
   list.style.display="none";help.onclick=()=>{list.style.display=list.style.display?"":"none"};
   app.append(help,list,tr);
  }else{
-  app.append(words(it.q,tr),tr,el("p","Wort unbekannt? Tippe es an.","hint"));
+  app.append(words(it.q,tr),tr,el("p","Trage die ganze Verbform ein, auch das Hilfsverb (Kurzform oder Langform ist beides richtig). Wort unbekannt? Tippe es an.","hint"));
  }
  let done=false;
  const finish=(ok,solution)=>{
